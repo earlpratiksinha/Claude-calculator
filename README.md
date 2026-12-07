@@ -30,3 +30,11 @@ swiftc Sources/CalcModel.swift Tests/main.swift -o build/tests && build/tests
 - `Sources/CalculatorApp.swift`: window and buttons
 - `Tests/main.swift`: logic tests
 - `build.sh`: compiles and packages `Calculator.app`
+
+## Portfolio site
+
+`portfolio/` holds a static personal portfolio page (plain HTML/CSS/JS, no build step). `vercel.json` tells Vercel to serve that folder.
+
+Deploy: import this repository at https://vercel.com/new (framework preset "Other"), keep the defaults, and deploy. Every push to the production branch redeploys automatically.
+
+Preview locally: `npx serve portfolio` or just open `portfolio/index.html`.
