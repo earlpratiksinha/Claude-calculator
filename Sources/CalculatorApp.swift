@@ -37,6 +37,9 @@ enum Key: Hashable {
 
 enum KeyKind { case number, operation, function }
 
+/// Accent colour for the operator keys (÷ × − + =). Change this to recolour the app.
+let accentColor = Color.orange
+
 struct KeyButtonStyle: ButtonStyle {
     let kind: KeyKind
     var highlighted = false
@@ -45,9 +48,9 @@ struct KeyButtonStyle: ButtonStyle {
         let bg: Color = switch kind {
         case .number: Color.primary.opacity(0.10)
         case .function: Color.primary.opacity(0.22)
-        case .operation: highlighted ? Color.white : Color.teal
+        case .operation: highlighted ? Color.white : accentColor
         }
-        let fg: Color = (kind == .operation && highlighted) ? .teal : (kind == .operation ? .white : .primary)
+        let fg: Color = (kind == .operation && highlighted) ? accentColor : (kind == .operation ? .white : .primary)
 
         configuration.label
             .font(.system(size: 22, weight: .medium, design: .rounded))
